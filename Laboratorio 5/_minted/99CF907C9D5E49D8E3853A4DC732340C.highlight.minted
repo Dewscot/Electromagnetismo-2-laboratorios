@@ -1,0 +1,79 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{numpy}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{np}
+\PYG{k+kn}{import}\PYG{+w}{ }\PYG{n+nn}{matplotlib.pyplot}\PYG{+w}{ }\PYG{k}{as}\PYG{+w}{ }\PYG{n+nn}{plt}
+\PYG{k+kn}{from}\PYG{+w}{ }\PYG{n+nn}{scipy.optimize}\PYG{+w}{ }\PYG{k+kn}{import} \PYG{n}{curve\PYGZus{}fit}
+
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{style}\PYG{o}{.}\PYG{n}{use}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}bmh\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Datos}
+\PYG{n}{datos} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{genfromtxt}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Datos.txt\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{D} \PYG{o}{=} \PYG{n}{datos}\PYG{p}{[:,} \PYG{l+m+mi}{0}\PYG{p}{]}
+\PYG{n}{y2} \PYG{o}{=} \PYG{n}{datos}\PYG{p}{[:,} \PYG{l+m+mi}{1}\PYG{p}{]}
+\PYG{n}{y2\PYGZus{}sim} \PYG{o}{=} \PYG{n}{datos}\PYG{p}{[:,} \PYG{l+m+mi}{2}\PYG{p}{]} \PYG{o}{/} \PYG{l+m+mi}{2}
+\PYG{n}{D4} \PYG{o}{=} \PYG{n}{D}\PYG{p}{[}\PYG{n}{D} \PYG{o}{!=} \PYG{l+m+mf}{1.53}\PYG{p}{]}
+\PYG{n}{y4} \PYG{o}{=} \PYG{n}{datos}\PYG{p}{[}\PYG{n}{D} \PYG{o}{!=} \PYG{l+m+mf}{1.53}\PYG{p}{,} \PYG{l+m+mi}{3}\PYG{p}{]}
+\PYG{n}{y4\PYGZus{}sim} \PYG{o}{=} \PYG{n}{datos}\PYG{p}{[:,} \PYG{l+m+mi}{4}\PYG{p}{]} \PYG{o}{/} \PYG{l+m+mi}{2}
+
+\PYG{c+c1}{\PYGZsh{} Ajustes por el origen}
+\PYG{k}{def}\PYG{+w}{ }\PYG{n+nf}{recta}\PYG{p}{(}\PYG{n}{D}\PYG{p}{,} \PYG{n}{a}\PYG{p}{):}
+    \PYG{k}{return} \PYG{n}{a} \PYG{o}{*} \PYG{n}{D}
+
+
+\PYG{n}{m} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{array}\PYG{p}{([}\PYG{l+m+mi}{2}\PYG{p}{,} \PYG{l+m+mi}{2}\PYG{p}{,} \PYG{l+m+mi}{4}\PYG{p}{,} \PYG{l+m+mi}{4}\PYG{p}{])}
+\PYG{n}{x} \PYG{o}{=} \PYG{p}{[}\PYG{n}{D}\PYG{p}{,} \PYG{n}{D}\PYG{p}{,} \PYG{n}{D4}\PYG{p}{,} \PYG{n}{D}\PYG{p}{]}
+\PYG{n}{y} \PYG{o}{=} \PYG{p}{[}\PYG{n}{y2}\PYG{p}{,} \PYG{n}{y2\PYGZus{}sim}\PYG{p}{,} \PYG{n}{y4}\PYG{p}{,} \PYG{n}{y4\PYGZus{}sim}\PYG{p}{]}
+\PYG{n}{a} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{zeros}\PYG{p}{(}\PYG{l+m+mi}{4}\PYG{p}{)}
+\PYG{n}{ua} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{zeros}\PYG{p}{(}\PYG{l+m+mi}{4}\PYG{p}{)}
+
+\PYG{k}{for} \PYG{n}{i} \PYG{o+ow}{in} \PYG{n+nb}{range}\PYG{p}{(}\PYG{l+m+mi}{4}\PYG{p}{):}
+    \PYG{n}{p}\PYG{p}{,} \PYG{n}{cov} \PYG{o}{=} \PYG{n}{curve\PYGZus{}fit}\PYG{p}{(}\PYG{n}{recta}\PYG{p}{,} \PYG{n}{x}\PYG{p}{[}\PYG{n}{i}\PYG{p}{],} \PYG{n}{y}\PYG{p}{[}\PYG{n}{i}\PYG{p}{])}
+    \PYG{n}{a}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]} \PYG{o}{=} \PYG{n}{p}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}
+    \PYG{n}{ua}\PYG{p}{[}\PYG{n}{i}\PYG{p}{]} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{sqrt}\PYG{p}{(}\PYG{n}{cov}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{l+m+mi}{0}\PYG{p}{])}
+
+\PYG{c+c1}{\PYGZsh{} Diámetros}
+\PYG{n}{lambda\PYGZus{}nm} \PYG{o}{=} \PYG{l+m+mf}{632.8}
+\PYG{n}{a\PYGZus{}SI} \PYG{o}{=} \PYG{n}{a} \PYG{o}{/} \PYG{l+m+mi}{100}
+
+\PYG{n}{d} \PYG{o}{=} \PYG{n}{m} \PYG{o}{*} \PYG{n}{lambda\PYGZus{}nm} \PYG{o}{/} \PYG{n}{a\PYGZus{}SI} \PYG{o}{/} \PYG{l+m+mi}{1000}
+\PYG{n}{ud} \PYG{o}{=} \PYG{n}{d} \PYG{o}{*} \PYG{n}{ua} \PYG{o}{/} \PYG{n}{a}
+
+\PYG{c+c1}{\PYGZsh{} Resultados}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Orden: 2 directo, 2 simétrico, 4 directo, 4 simétrico\PYGZdq{}}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Pendientes (cm/m):\PYGZdq{}}\PYG{p}{,} \PYG{n}{a}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Incertidumbres de las pendientes (cm/m):\PYGZdq{}}\PYG{p}{,} \PYG{n}{ua}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Diámetros (um):\PYGZdq{}}\PYG{p}{,} \PYG{n}{d}\PYG{p}{)}
+\PYG{n+nb}{print}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}Incertidumbres de los diámetros (um):\PYGZdq{}}\PYG{p}{,} \PYG{n}{ud}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Gráficos}
+\PYG{n}{uD} \PYG{o}{=} \PYG{l+m+mf}{0.0005}
+\PYG{n}{fig}\PYG{p}{,} \PYG{p}{(}\PYG{n}{ax1}\PYG{p}{,} \PYG{n}{ax2}\PYG{p}{)} \PYG{o}{=} \PYG{n}{plt}\PYG{o}{.}\PYG{n}{subplots}\PYG{p}{(}\PYG{l+m+mi}{1}\PYG{p}{,} \PYG{l+m+mi}{2}\PYG{p}{,} \PYG{n}{sharey}\PYG{o}{=}\PYG{k+kc}{True}\PYG{p}{,} \PYG{n}{figsize}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mf}{8.4}\PYG{p}{,} \PYG{l+m+mf}{3.4}\PYG{p}{))}
+\PYG{n}{D\PYGZus{}recta} \PYG{o}{=} \PYG{n}{np}\PYG{o}{.}\PYG{n}{linspace}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{l+m+mf}{1.03} \PYG{o}{*} \PYG{n+nb}{max}\PYG{p}{(}\PYG{n}{D}\PYG{p}{),} \PYG{l+m+mi}{150}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Orden 2}
+\PYG{n}{ax1}\PYG{o}{.}\PYG{n}{errorbar}\PYG{p}{(}\PYG{n}{D}\PYG{p}{,} \PYG{n}{y2}\PYG{p}{,} \PYG{n}{xerr}\PYG{o}{=}\PYG{n}{uD}\PYG{p}{,} \PYG{n}{yerr}\PYG{o}{=}\PYG{l+m+mf}{0.05}\PYG{p}{,} \PYG{n}{fmt}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}o\PYGZdq{}}\PYG{p}{,} \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}tab:blue\PYGZdq{}}\PYG{p}{,}
+             \PYG{n}{capsize}\PYG{o}{=}\PYG{l+m+mi}{2}\PYG{p}{,} \PYG{n}{markersize}\PYG{o}{=}\PYG{l+m+mi}{4}\PYG{p}{,} \PYG{n}{label}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Directa\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax1}\PYG{o}{.}\PYG{n}{errorbar}\PYG{p}{(}\PYG{n}{D}\PYG{p}{,} \PYG{n}{y2\PYGZus{}sim}\PYG{p}{,} \PYG{n}{xerr}\PYG{o}{=}\PYG{n}{uD}\PYG{p}{,} \PYG{n}{yerr}\PYG{o}{=}\PYG{l+m+mf}{0.025}\PYG{p}{,} \PYG{n}{fmt}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}s\PYGZdq{}}\PYG{p}{,} \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}tab:orange\PYGZdq{}}\PYG{p}{,}
+             \PYG{n}{capsize}\PYG{o}{=}\PYG{l+m+mi}{2}\PYG{p}{,} \PYG{n}{markersize}\PYG{o}{=}\PYG{l+m+mi}{3}\PYG{p}{,} \PYG{n}{label}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Simétrica\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax1}\PYG{o}{.}\PYG{n}{plot}\PYG{p}{(}\PYG{n}{D\PYGZus{}recta}\PYG{p}{,} \PYG{n}{recta}\PYG{p}{(}\PYG{n}{D\PYGZus{}recta}\PYG{p}{,} \PYG{n}{a}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]),} \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}tab:blue\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax1}\PYG{o}{.}\PYG{n}{plot}\PYG{p}{(}\PYG{n}{D\PYGZus{}recta}\PYG{p}{,} \PYG{n}{recta}\PYG{p}{(}\PYG{n}{D\PYGZus{}recta}\PYG{p}{,} \PYG{n}{a}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{]),} \PYG{l+s+s2}{\PYGZdq{}\PYGZhy{}\PYGZhy{}\PYGZdq{}}\PYG{p}{,} \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}tab:orange\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax1}\PYG{o}{.}\PYG{n}{set}\PYG{p}{(}\PYG{n}{title}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Orden 2\PYGZdq{}}\PYG{p}{,} \PYG{n}{xlabel}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Distancia D (m)\PYGZdq{}}\PYG{p}{,}
+        \PYG{n}{ylabel}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Distancia a la franja (cm)\PYGZdq{}}\PYG{p}{,}
+        \PYG{n}{xlim}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{n+nb}{max}\PYG{p}{(}\PYG{n}{D\PYGZus{}recta}\PYG{p}{)),} \PYG{n}{ylim}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{l+m+mf}{6.4}\PYG{p}{))}
+\PYG{n}{ax1}\PYG{o}{.}\PYG{n}{legend}\PYG{p}{(}\PYG{n}{fontsize}\PYG{o}{=}\PYG{l+m+mi}{8}\PYG{p}{,} \PYG{n}{loc}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}upper left\PYGZdq{}}\PYG{p}{)}
+
+\PYG{c+c1}{\PYGZsh{} Orden 4}
+\PYG{n}{ax2}\PYG{o}{.}\PYG{n}{errorbar}\PYG{p}{(}\PYG{n}{D4}\PYG{p}{,} \PYG{n}{y4}\PYG{p}{,} \PYG{n}{xerr}\PYG{o}{=}\PYG{n}{uD}\PYG{p}{,} \PYG{n}{yerr}\PYG{o}{=}\PYG{l+m+mf}{0.05}\PYG{p}{,} \PYG{n}{fmt}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}o\PYGZdq{}}\PYG{p}{,} \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}tab:blue\PYGZdq{}}\PYG{p}{,}
+             \PYG{n}{capsize}\PYG{o}{=}\PYG{l+m+mi}{2}\PYG{p}{,} \PYG{n}{markersize}\PYG{o}{=}\PYG{l+m+mi}{4}\PYG{p}{,} \PYG{n}{label}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Directa\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax2}\PYG{o}{.}\PYG{n}{errorbar}\PYG{p}{(}\PYG{n}{D}\PYG{p}{,} \PYG{n}{y4\PYGZus{}sim}\PYG{p}{,} \PYG{n}{xerr}\PYG{o}{=}\PYG{n}{uD}\PYG{p}{,} \PYG{n}{yerr}\PYG{o}{=}\PYG{l+m+mf}{0.025}\PYG{p}{,} \PYG{n}{fmt}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}s\PYGZdq{}}\PYG{p}{,} \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}tab:orange\PYGZdq{}}\PYG{p}{,}
+             \PYG{n}{capsize}\PYG{o}{=}\PYG{l+m+mi}{2}\PYG{p}{,} \PYG{n}{markersize}\PYG{o}{=}\PYG{l+m+mi}{3}\PYG{p}{,} \PYG{n}{label}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Simétrica\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax2}\PYG{o}{.}\PYG{n}{plot}\PYG{p}{(}\PYG{n}{D\PYGZus{}recta}\PYG{p}{,} \PYG{n}{recta}\PYG{p}{(}\PYG{n}{D\PYGZus{}recta}\PYG{p}{,} \PYG{n}{a}\PYG{p}{[}\PYG{l+m+mi}{2}\PYG{p}{]),} \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}tab:blue\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax2}\PYG{o}{.}\PYG{n}{plot}\PYG{p}{(}\PYG{n}{D\PYGZus{}recta}\PYG{p}{,} \PYG{n}{recta}\PYG{p}{(}\PYG{n}{D\PYGZus{}recta}\PYG{p}{,} \PYG{n}{a}\PYG{p}{[}\PYG{l+m+mi}{3}\PYG{p}{]),} \PYG{l+s+s2}{\PYGZdq{}\PYGZhy{}\PYGZhy{}\PYGZdq{}}\PYG{p}{,} \PYG{n}{color}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}tab:orange\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{ax2}\PYG{o}{.}\PYG{n}{set}\PYG{p}{(}\PYG{n}{title}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Orden 4\PYGZdq{}}\PYG{p}{,} \PYG{n}{xlabel}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Distancia D (m)\PYGZdq{}}\PYG{p}{,}
+        \PYG{n}{xlim}\PYG{o}{=}\PYG{p}{(}\PYG{l+m+mi}{0}\PYG{p}{,} \PYG{n+nb}{max}\PYG{p}{(}\PYG{n}{D\PYGZus{}recta}\PYG{p}{)))}
+\PYG{n}{ax2}\PYG{o}{.}\PYG{n}{legend}\PYG{p}{(}\PYG{n}{fontsize}\PYG{o}{=}\PYG{l+m+mi}{8}\PYG{p}{,} \PYG{n}{loc}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}upper left\PYGZdq{}}\PYG{p}{)}
+
+\PYG{n}{fig}\PYG{o}{.}\PYG{n}{tight\PYGZus{}layout}\PYG{p}{()}
+\PYG{n}{fig}\PYG{o}{.}\PYG{n}{savefig}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}figuras/ajustes.pdf\PYGZdq{}}\PYG{p}{)}
+\PYG{n}{plt}\PYG{o}{.}\PYG{n}{show}\PYG{p}{()}
+\end{MintedVerbatim}

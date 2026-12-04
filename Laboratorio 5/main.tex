@@ -2,12 +2,15 @@
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-nodecimaldot]{babel}
 \usepackage{lmodern,microtype,geometry,amsmath,graphicx,xcolor,multicol}
-\usepackage{caption,fancyhdr,booktabs,siunitx,minted,hyperref}
+\usepackage{caption,fancyhdr,booktabs,siunitx,minted,hyperref,titlesec}
 
 \geometry{top=1.8cm,bottom=1.9cm,left=1.75cm,right=1.75cm,headheight=14pt}
 \setlength{\columnsep}{0.65cm}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.4em}
+\setlength{\parskip}{0.3em}
+\titlespacing*{\section}{0pt}{1.1ex plus .2ex}{.6ex}
+\titlespacing*{\subsection}{0pt}{1ex plus .2ex}{.5ex}
+\setlength{\multicolsep}{5pt}
 \clubpenalty=10000
 \widowpenalty=10000
 \sisetup{output-decimal-marker={,},per-mode=symbol}
@@ -28,6 +31,7 @@
 \begin{document}
 \thispagestyle{empty}
 \begin{center}
+  \setlength{\parskip}{0pt}
   \begin{minipage}{.44\textwidth}\raggedright
     \includegraphics[height=1.12cm]{figuras/logo_udec.png}
   \end{minipage}
@@ -47,26 +51,17 @@
 \end{center}
 
 \begin{abstract}
-Se estudió la difracción de la luz de un láser de helio-neón al incidir sobre
-un cabello. El objetivo fue estimar su diámetro a partir de la separación
-entre las franjas del patrón. Para cinco distancias entre el cabello y la
-pantalla se midieron las posiciones de las franjas de órdenes 2 y 4 respecto
-del máximo central, así como las separaciones entre franjas opuestas.
-La mitad de cada separación simétrica se analizó como una segunda estimación
-de la distancia al centro. Se ajustó una recta que pasa por el origen para
-cada orden y tipo de lectura. Con las lecturas directas y la ecuación de la
-guía se obtuvieron diámetros de $(\DiametroDos)\,\unit{\micro\metre}$ y
-$(\DiametroCuatro)\,\unit{\micro\metre}$. Las incertidumbres se propagaron
-a partir de la covarianza de cada ajuste. El promedio directo fue
-\PromedioDirecto\,\unit{\micro\metre} y el de las separaciones
-simétricas fue \PromedioSimetrico\,\unit{\micro\metre}.
-La dispersión de las lecturas supera la resolución instrumental.
-El promedio queda sobre el intervalo típico
-consultado y debe interpretarse considerando la identificación visual de
-las franjas y la aplicación de una relación para mínimos a franjas luminosas.
+Se estudió la difracción producida por un cabello utilizando un láser He--Ne
+de longitud de onda de \qty{632.8}{\nano\metre}. Se midieron las franjas de
+órdenes 2 y 4 para cinco distancias entre el cabello y la pantalla.
+Mediante ajustes lineales se obtuvieron diámetros medios de
+\PromedioDirecto\,\unit{\micro\metre} y \PromedioSimetrico\,\unit{\micro\metre}
+para las lecturas directas y simétricas, respectivamente. Ambos superan
+el intervalo típico consultado.
 \end{abstract}
 
 \begin{multicols}{2}
+\raggedcolumns
 \section{Introducción}
 Al iluminar un cabello, la luz se difracta y forma un patrón de franjas
 claras y oscuras en la pantalla. La distribución angular depende del ancho
@@ -76,57 +71,52 @@ predicha por la guía y comparar los diámetros obtenidos con dos órdenes
 del mismo patrón \cite{guia}.
 
 \section{Marco teórico}
-En el régimen de Fraunhofer, el principio de Babinet relaciona la
-difracción de un filamento delgado de ancho $d$ con la de una rendija de
-igual ancho, fuera de la dirección del haz directo. En ese modelo,
-$I(\theta)\propto(\sin\beta/\beta)^2$, con
-$\beta=\pi d\sin\theta/\lambda$. Los mínimos de intensidad satisfacen
-$d\sin\theta_m=m\lambda$ \cite{meyer}. Si $D$ es la distancia entre el
-cabello y la pantalla e $y_m$ la distancia transversal desde el centro,
-$y_m=D\tan\theta_m$. Para ángulos pequeños, $\tan\theta_m\simeq
-\sin\theta_m\simeq y_m/D$. La ecuación de trabajo de la guía queda
+La difracción es la redistribución de la luz al encontrar un obstáculo.
+La interferencia de las ondas da lugar a las franjas claras y oscuras.
+En el régimen de Fraunhofer, el principio de Babinet relaciona el patrón
+difractado por un cabello de ancho $d$ con el de una rendija del mismo
+ancho, fuera del haz directo. Los mínimos satisfacen \cite{meyer}
 \begin{equation}
-  y_m \simeq \frac{m\lambda}{d_m}\,D .
+  d\sin\theta_m=m\lambda.
+\end{equation}
+Por geometría, $y_m=D\tan\theta_m$. Para ángulos pequeños,
+$\sin\theta_m\simeq\tan\theta_m$, por lo que se obtiene la relación
+utilizada en la guía:
+\begin{equation}
+  y_m\simeq\frac{m\lambda}{d}\,D.
   \label{eq:modelo}
 \end{equation}
-Se usó $\lambda=\qty{632.8}{\nano\metre}$ y los órdenes $m_1=2$ y $m_2=4$.
-La guía indica registrar máximos secundarios. El efecto de aplicarles la
-ecuación~\eqref{eq:modelo} se discute más adelante.
+Aquí $D$ es la distancia entre el cabello y la pantalla, $y_m$ la distancia
+al centro del patrón y $m$ el orden de difracción. La guía pide medir
+máximos secundarios, aunque esta relación corresponde a mínimos.
 
-\section{Materiales y montaje}
+\section{Montaje y procedimiento}
 Se utilizó un láser He--Ne, un cabello montado verticalmente en un marco,
-soportes, una pantalla y una regla milimetrada para leer las posiciones
-de las franjas. El haz se dirigió hacia el cabello y la pantalla se ubicó
+soportes, una pantalla, una regla milimetrada para medir las franjas y
+una cinta métrica (flexómetro) para medir $D$. El haz se dirigió hacia el cabello y la pantalla se ubicó
 detrás, a una distancia $D$. La figura~\ref{fig:pantalla} muestra el
 patrón observado.
 
-\begin{center}
-  \begin{minipage}{\linewidth}\centering
-  \includegraphics[width=\linewidth,height=3.2cm,keepaspectratio,
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth,height=4.3cm,keepaspectratio,
     trim=42bp 370bp 53bp 430bp,clip]{figuras/pantalla.jpeg}
-  \captionof{figure}{Patrón de difracción en la pantalla. El máximo
-  central es el más intenso y las franjas laterales se distinguen a ambos
-  lados. Fotografía de la práctica.}
+  \captionof{figure}{Patrón de difracción observado durante la práctica.}
   \label{fig:pantalla}
-  \end{minipage}
-\end{center}
+  \end{minipage}\par\smallskip
 
-\section{Procedimiento}
-Se trabajó con cinco valores de $D$ y se mantuvieron los órdenes elegidos. Para cada
+Se trabajó con cinco valores de $D$ y los órdenes $m=2$ y $m=4$. Para cada
 orden se leyó $y_m$ desde el centro hasta una franja y se midió por
 separado $2y_m$ entre las franjas de orden $-m$ y $+m$. Se calculó
 $y_m^*=(2y_m)/2$ a partir de la segunda lectura. El montaje se compartió
 con otros grupos y las lecturas se tomaron con tiempo limitado.
 \section{Resultados y análisis}
-La tabla~\ref{tab:mediciones} sigue el orden del registro experimental
-\cite{datos}. El grupo indicó que la lectura directa de orden 4 a
-$D=\qty{1.53}{\metre}$ quedó sin confirmar. El archivo original contiene
-\qty{4.2}{\centi\metre} en esa casilla, que se trató como faltante.
-La separación simétrica de \qty{9.2}{\centi\metre} permite calcular
-$y_4^*=\qty{4.6}{\centi\metre}$ para esa distancia.
+La tabla~\ref{tab:mediciones} presenta las mediciones experimentales \cite{datos}
+y las semiseparaciones calculadas. Para $D=\qty{1.53}{\metre}$, no se consideró
+la lectura directa del orden $m=4$, debido a que no pudo confirmarse su valor.
 
-\begin{center}
-  \begin{minipage}{\linewidth}\centering\small
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering\small
   \setlength{\tabcolsep}{4pt}
   \captionof{table}{Distancias registradas y semiseparaciones calculadas.
   $D$ en metros y las posiciones en centímetros.}
@@ -140,32 +130,31 @@ $y_4^*=\qty{4.6}{\centi\metre}$ para esa distancia.
     \FilasLecturas
     \bottomrule
   \end{tabular}
-  \end{minipage}
-\end{center}
+  \end{minipage}\par\smallskip
 
 \subsection{Ajustes e incertidumbres}
-Con la convención de medición buena de la guía y una división mínima de
-\qty{1}{\milli\metre}, se asignó $u(y)=\qty{0.05}{\centi\metre}$
-tanto a $y_m$ como a $2y_m$. Al dividir la separación por dos se obtuvo
-$u(y^*)=\qty{0.025}{\centi\metre}$. La figura~\ref{fig:ajustes} muestra
-estas incertidumbres con barras verticales y toma $D$ como variable
-independiente fija.
-
-Para cada orden se ajustaron por separado $y_m$ y $y_m^*$ al modelo
-$y=a_mD$ con \texttt{curve\_fit} \cite{scipy}. La incertidumbre de
-la pendiente es la raíz de la entrada diagonal de su matriz de
-covarianza. El ajuste usa la dispersión de las lecturas para estimar
-esa covarianza. Con $a_m$ en \unit{\centi\metre\per\metre} y
-$\lambda$ en \unit{\micro\metre}, el diámetro y su incertidumbre
-propagada se obtienen de
+Con $R=\qty{1}{\milli\metre}$ para ambos instrumentos y el criterio $R/2$ de la guía:
+\begin{align*}
+ u(D)&=\qty{0.0005}{\metre},\\
+ u(y_m)=u(2y_m)&=\qty{0.05}{\centi\metre},\\
+ u(y_m^*)&=\qty{0.025}{\centi\metre}.
+\end{align*}
+Se realizaron ajustes lineales por mínimos cuadrados ordinarios, utilizando
+el modelo $y=a_mD$. La incertidumbre de cada pendiente se obtuvo a partir de
+la matriz de covarianza del ajuste \cite{scipy}. Las incertidumbres instrumentales
+se representaron en los gráficos, pero no se utilizaron como ponderaciones;
+para el ajuste se consideró $D$ fijo.
+Al comparar con la ecuación~\eqref{eq:modelo}, se obtiene el diámetro
+(en micrómetros, usando $\lambda$ en micrómetros y $a_m$ en cm/m) y su
+incertidumbre propagada:
 \begin{equation}
-    d_m=\frac{100m\lambda}{a_m},
-    \qquad u(d_m)\simeq\frac{d_m}{a_m}\,u(a_m).
+  d_m=\frac{100m\lambda}{a_m},\qquad
+  u(d_m)\simeq d_m\frac{u(a_m)}{a_m}.
   \label{eq:ajuste}
 \end{equation}
 
-\begin{center}
-  \begin{minipage}{\linewidth}\centering\small
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}\centering\small
   \setlength{\tabcolsep}{4pt}
   \captionof{table}{Pendientes en \unit{\centi\metre\per\metre} y
   diámetros en \unit{\micro\metre}, con un error estándar.}
@@ -177,66 +166,51 @@ propagada se obtienen de
     \FilasAjustes
     \bottomrule
   \end{tabular}
-  \end{minipage}
-\end{center}
+  \end{minipage}\par\smallskip
 
-Los diámetros de las lecturas directas difieren en unos
-\qty{21}{\micro\metre} y sus intervalos de un error estándar quedan
-separados. Los diámetros calculados con las semiseparaciones tienen
-intervalos que se superponen. Los promedios simples son
-\PromedioDirecto\,\unit{\micro\metre} con lecturas directas y
-\PromedioSimetrico\,\unit{\micro\metre} con semiseparaciones. Estos
-promedios son descriptivos, pues cada par proviene del mismo patrón y
-los ajustes se realizaron por separado.
+Entre órdenes, los diámetros difieren en \qty{21}{\micro\metre} (directa) y
+\qty{11}{\micro\metre} (simétrica). Los promedios descriptivos son
+\PromedioDirecto\,\unit{\micro\metre} y \PromedioSimetrico\,\unit{\micro\metre},
+respectivamente, calculados antes del redondeo.
+
 \end{multicols}
 
 \noindent\begin{minipage}{\textwidth}
   \centering
-  \includegraphics[width=.9\linewidth]{figuras/ajustes.pdf}
+  \includegraphics[width=.78\linewidth]{figuras/ajustes.pdf}
   \captionof{figure}{Distancia a las franjas de órdenes 2 y 4 en función de $D$.
-  Las barras verticales representan la incertidumbre instrumental.
+  Las barras representan las incertidumbres instrumentales de ambas distancias.
   Las líneas continua y discontinua ajustan las lecturas directas y las
   semiseparaciones, respectivamente.}
   \label{fig:ajustes}
-\end{minipage}
+\end{minipage}\par\smallskip
 
 \begin{multicols}{2}
 \section{Discusión}
-Las dos maneras de leer el mismo patrón deberían concordar si las franjas
-opuestas son simétricas y el centro queda bien identificado. A
-$D=\qty{1.77}{\metre}$, la lectura directa supera a la semiseparación en
-\qty{0.50}{\centi\metre} para ambos órdenes. Un error al ubicar el máximo
-central desplaza $y_m$ y puede dejar $2y_m$ intacto.
-Contar una franja vecina o estimar su centro de forma inconsistente
-puede afectar ambas lecturas. Parte de la dispersión también puede
-proceder del redondeo al anotar valores en centímetros enteros.
-La aproximación angular cambia $\sin\theta$ respecto de $y/D$ en menos
-de \num{0.05}\,\% para las posiciones registradas.
+Para cada orden, las pendientes directas y simétricas son cercanas y
+los intervalos de un error estándar de los diámetros se superponen.
+Entre órdenes, esto ocurre solo para las lecturas simétricas. La dispersión supera las incertidumbres instrumentales, probablemente por
+la dificultad de ubicar las franjas y el redondeo de las lecturas.
 
-En el patrón ideal, los máximos secundarios satisfacen
-$\tan\beta=\beta$ y están entre dos mínimos consecutivos. Si se contaron
-las franjas brillantes desde el centro, usar $m$ en la
-ecuación~\eqref{eq:modelo} subestima el diámetro del modelo ideal, porque
-el coeficiente correcto para el máximo $m$ es $\beta_m/\pi>m$.
-Esta diferencia entre la ecuación y el procedimiento afecta el diámetro
-inferido sin eliminar la dependencia lineal esperada con $D$.
+Aplicar la ecuación~\eqref{eq:modelo} a máximos secundarios puede
+subestimar el diámetro respecto del modelo ideal, aunque se mantiene
+la dependencia lineal con $D$.
 
-El promedio experimental está sobre el intervalo típico de
-\qtyrange{50}{100}{\micro\metre} que citan Li et al.~\cite{li2023}.
-Van den Berg et al.~\cite{berg2025} midieron ejes mayores medios de
-\qty{118.7}{\micro\metre} y \qty{126.5}{\micro\metre} en dos cabellos.
-Por lo tanto, la magnitud obtenida es físicamente plausible y la
-comparación bibliográfica no determina la exactitud de esta medición.
+Ambos promedios superan el intervalo típico de
+\num{50}--\qty{100}{\micro\metre} citado por Li et al.~\cite{li2023}.
+Sin embargo, Van den Berg et al.~\cite{berg2025} reportan ejes mayores
+medios de \qty{118.7}{\micro\metre} y \qty{126.5}{\micro\metre} en dos
+cabellos. Los resultados son, por tanto, plausibles, aunque la comparación
+no permite comprobar su exactitud.
 
+\columnbreak
 \section{Conclusión}
-El patrón permitió estimar un diámetro de
-\PromedioDirecto\,\unit{\micro\metre} con las lecturas directas y la
-ecuación de la guía. Las diferencias entre órdenes y la sensibilidad
-de la posición de las franjas a su identificación visual limitan
-la precisión de esa estimación. Registrar los mínimos oscuros de
-ambos lados y repetir cada lectura a distancia fija permitiría aplicar
-la ecuación con una identificación inequívoca de los órdenes y medir
-la repetibilidad.
+Se observó una dependencia aproximadamente lineal entre la posición de las
+franjas y la distancia a la pantalla. Con la ecuación de la guía se
+estimaron diámetros medios de \PromedioDirecto\,\unit{\micro\metre} y
+\PromedioSimetrico\,\unit{\micro\metre} mediante lecturas directas y
+simétricas, respectivamente. La identificación de las franjas y la
+dispersión experimental limitan la precisión de estas estimaciones.
 
 \begingroup\small
 \begin{thebibliography}{9}
@@ -272,5 +246,5 @@ la repetibilidad.
 \clearpage
 \appendix
 \section{Código en Python}
-\inputminted[fontsize=\footnotesize,linenos,numbersep=6pt,breaklines,frame=single]{python}{analisis.py}
+\inputminted[fontsize=\footnotesize,baselinestretch=0.88,linenos,numbersep=6pt,breaklines,frame=single]{python}{analisis.py}
 \end{document}
